@@ -1,0 +1,92 @@
+// Default company settings (Settings → status control, master data, policies). Stored in companies.settings JSON.
+export const DEFAULT_COMPANY_SETTINGS = {
+  leadStatuses: [
+    { name: 'New', color: 'blue', proofRequired: false, closes: false },
+    { name: 'Contacted', color: 'violet', proofRequired: false, closes: false },
+    { name: 'Interested', color: 'purple', proofRequired: false, closes: false },
+    { name: 'Site visit scheduled', color: 'amber', proofRequired: false, closes: false },
+    { name: 'Site visit done', color: 'orange', proofRequired: true, closes: false },
+    { name: 'Negotiation', color: 'purple', proofRequired: false, closes: false },
+    { name: 'Token received', color: 'green', proofRequired: true, closes: true },
+    { name: 'Lost', color: 'red', proofRequired: false, closes: true },
+  ],
+  leadSubStatuses: ['Not reachable', 'Call back later', 'Budget mismatch', 'Location mismatch', 'Bought elsewhere', 'Not interested'],
+  clientStatuses: ['Payment due', 'Fully paid', 'Agreement signed', 'Registry done', 'Cancelled'],
+  projectStatuses: ['Upcoming', 'Pre-launch', 'Open for sale', 'Fully sold', 'On hold'],
+  propertyTypes: ['Plot', 'Flat / Apartment', 'Villa', 'Penthouse', 'Farmhouse', 'Commercial', 'Other'],
+  sources: ['Walk-in', 'Website', 'Facebook', 'Google ads', '99acres', 'MagicBricks', 'Referral', 'Channel partner', 'Cold call', 'Other'],
+  unitTypes: ['1 BHK', '2 BHK', '3 BHK', '4 BHK', '4 BHK villa', 'Plot', 'Shop', 'Office'],
+  expenseCategories: [
+    { name: 'Office food', proofRequired: false }, { name: 'Travel', proofRequired: true },
+    { name: 'Client visit', proofRequired: true }, { name: 'Fuel', proofRequired: true },
+    { name: 'Marketing', proofRequired: true }, { name: 'Other', proofRequired: false },
+  ],
+  amenities: ['Swimming pool', 'Clubhouse', 'Gym', 'Garden', 'Kids play area', '24×7 security', 'Power backup', 'Lift', 'Parking', 'Jogging track'],
+  requestCategories: ['Stationery', 'Petty cash', 'Visitor pass', 'IT issue', 'Other'],
+  attendanceTypes: ['Present', 'Absent', 'On leave', 'Half day', 'Week off', 'Holiday'],
+  attendancePolicy: {
+    // per role base: require geo / selfie
+    manager: { geo: true, selfie: false }, tl: { geo: true, selfie: true }, executive: { geo: true, selfie: true }, hr: { geo: true, selfie: false },
+    shiftStart: '09:30', shiftEnd: '18:30', lateAfterMinutes: 15, geoFence: false, geoFenceMeters: 200,
+    officeLat: 19.1197, officeLng: 72.8468, officeName: 'Andheri office',
+    mustMark: ['manager', 'tl', 'executive', 'hr'],
+  },
+  leaveTypes: [
+    { name: 'Casual leave', quota: 12 }, { name: 'Sick leave', quota: 8 }, { name: 'Earned leave', quota: 15 }, { name: 'Unpaid leave', quota: 0 },
+  ],
+  holidays: [
+    { date: '2026-12-25', name: 'Christmas' }, { date: '2027-01-26', name: 'Republic Day' }, { date: '2027-03-04', name: 'Holi' },
+  ],
+  weekOffs: ['Sunday'],
+  links: [
+    { label: 'Website', url: 'https://example.com' }, { label: 'Instagram', url: 'https://instagram.com/' },
+    { label: 'Facebook', url: 'https://facebook.com/' }, { label: 'YouTube', url: 'https://youtube.com/' },
+  ],
+  financeAccess: { roles: ['admin', 'director', 'manager'], edit: ['admin', 'director'], share: ['admin', 'director', 'manager'] },
+  notificationControl: {
+    lead_assigned: { inapp: true, email: false, whatsapp: false, push: true },
+    followup_due: { inapp: true, email: false, whatsapp: false, push: true },
+    token_received: { inapp: true, email: true, whatsapp: false, push: true },
+    payment_due: { inapp: true, email: true, whatsapp: false, push: true },
+    leave_request: { inapp: true, email: false, whatsapp: false, push: true },
+    expense_request: { inapp: true, email: false, whatsapp: false, push: true },
+    attendance_missing: { inapp: true, email: false, whatsapp: false, push: true },
+    plan_expiry: { inapp: true, email: true, whatsapp: false, push: true },
+    ticket_update: { inapp: true, email: true, whatsapp: false, push: false },
+  },
+  reminderDays: { payments: [7, 1, 0, -1], followups: [60, 15] },
+  backup: { enabled: true, frequency: 'Monthly', recipients: 'admin,director', passwordProtect: true, lastRun: null },
+  security: { sessionTimeoutMin: 30, deviceBinding: false, ipRestriction: '', directorImpersonation: false },
+  hideAssigneeFor: [],
+  messageTemplates: {
+    shareProject: 'Hi {name}, sharing details of {project} from {company}. RERA: {rera}.',
+    paymentReminder: 'Dear {name}, your instalment of {amount} for {unit} is due on {date}. — {company}',
+    greeting: 'Thank you for visiting {company}, {name}!',
+  },
+  language: 'en',
+};
+
+export const DEFAULT_PLATFORM_SETTINGS = {
+  grace_days: 7,
+  gst_pct: 18,
+  invoice_prefix: 'REG/26-27/',
+  ticket_statuses: [
+    { name: 'New', active: true }, { name: 'Open', active: true }, { name: 'In progress', active: true },
+    { name: 'Noted', active: true }, { name: 'Fixed', active: true }, { name: 'Closed', active: true },
+  ],
+  ticket_sla_hours: { Critical: 4, High: 24, Medium: 72, Low: 168 },
+  expiry_reminders: { days: [15, 7, 3, 1, 0], channels: { inapp: true, email: true, sms: false, whatsapp: false },
+    template: 'Your Real eState Guru {plan} plan expires on {date}. Renew now to avoid interruption.' },
+  notification_events: {
+    new_subscription: { inapp: true, email: true, sms: false, whatsapp: false, push: false },
+    renewal: { inapp: true, email: true, sms: false, whatsapp: false, push: false },
+    payment_failed: { inapp: true, email: true, sms: true, whatsapp: false, push: false },
+    plan_expiry: { inapp: true, email: true, sms: false, whatsapp: false, push: false },
+    new_ticket: { inapp: true, email: true, sms: false, whatsapp: false, push: false },
+    ticket_reply: { inapp: true, email: false, sms: false, whatsapp: false, push: false },
+  },
+  payment_gateway: { provider: 'Razorpay', key_id: 'rzp_test_xxxxxxxx', mode: 'Test' },
+  coupons: [{ code: 'LAUNCH30', pct: 30, active: true }],
+  themes: ['indigo', 'ocean', 'emerald', 'sunset', 'maroon', 'graphite'],
+  data_retention_days: 90,
+};

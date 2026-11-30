@@ -1,0 +1,39 @@
+/* Super Admin portal — local styles (built on app.css tokens). */
+.sa-swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sa-swatch { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: #fff; cursor: pointer; text-align: left; font-size: 13px; font-weight: 600; color: var(--ink); }
+.sa-swatch:hover { border-color: var(--field-border); }
+.sa-swatch.on { border: 2px solid var(--primary); padding: 9px; background: var(--primary-tint); }
+.sa-swatch-chip { width: 44px; height: 32px; border-radius: 8px; position: relative; flex-shrink: 0; overflow: hidden; }
+.sa-swatch-chip span:first-child { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; }
+.sa-swatch-chip span:last-child { position: absolute; right: 6px; bottom: 6px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #fff; }
+.sa-preview { display: flex; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; height: 140px; }
+.sa-preview-side { width: 92px; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; }
+.sa-preview-logo { width: 26px; height: 26px; border-radius: 8px; margin-bottom: 6px; }
+.sa-preview-nav { height: 10px; border-radius: 4px; background: rgba(255,255,255,.08); }
+.sa-preview-main { flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: var(--soft); }
+.sa-preview-btn { color: #fff; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+.sa-preview-card { width: 120px; height: 36px; border-radius: 10px; }
+.sa-plan-form { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
+.sa-plan-preview { position: sticky; top: 0; background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+.sa-ticket-head { background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.sa-invoice { border: 1px solid var(--border); border-radius: 12px; padding: 20px; background: #fff; }
+.sa-hero { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.sa-hero .logo { width: 56px; height: 56px; border-radius: 16px; background: var(--hero); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; font-family: var(--font-display); }
+.sa-usage-row { display: flex; flex-direction: column; gap: 6px; }
+.sa-usage-row .row { font-size: 13px; }
+.sa-perm-grid td, .sa-perm-grid th { text-align: center; } .sa-perm-grid td:first-child, .sa-perm-grid th:first-child { text-align: left; }
+.sa-settings { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
+.sa-settings-nav { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 2px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 8px; }
+.sa-settings-nav button { text-align: left; border: none; background: none; padding: 9px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--slate); cursor: pointer; display: flex; gap: 10px; align-items: center; }
+.sa-settings-nav button:hover { background: var(--soft); color: var(--ink); }
+.sa-settings-nav button[aria-current='true'] { background: var(--primary-tint); color: var(--primary-ink); font-weight: 600; }
+.sa-status-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #EEF2F6; }
+.sa-status-row:last-child { border-bottom: none; }
+.sa-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.sa-filters .select { width: auto; min-width: 140px; height: 38px; }
+.sa-mini-stat { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--soft); }
+.sa-mini-stat b { font-family: var(--font-display); font-size: 20px; }
+@media (max-width: 1100px) { .sa-plan-form, .sa-settings { grid-template-columns: minmax(0, 1fr); } .sa-settings-nav { position: static; flex-direction: row; flex-wrap: wrap; } .sa-plan-preview { position: static; } }
+@media (max-width: 640px) { .sa-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sa-2col { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .sa-2col { grid-template-columns: minmax(0, 1fr); } }
