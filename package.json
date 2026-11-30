@@ -2,7 +2,7 @@
   "name": "real-estate-guru",
   "version": "1.0.0",
   "private": true,
-  "description": "Real eState Guru – multi-tenant real estate CRM (Super Admin + Company portals)",
+  "description": "Real eState Guru \u2013 multi-tenant real estate CRM (Super Admin + Company portals)",
   "scripts": {
     "install:all": "npm install && npm --prefix server install && npm --prefix client install",
     "seed": "npm --prefix server run seed",
@@ -10,5 +10,10 @@
     "build": "npm --prefix client run build",
     "start": "npm --prefix server start"
   },
-  "devDependencies": { "concurrently": "^9.1.2" }
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
 }

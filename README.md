@@ -42,6 +42,12 @@ This runs the API on http://localhost:4000 and the web app on **http://localhost
 npm run seed
 ```
 
+## Troubleshooting
+
+- **`npm error code EACCES` … "Your cache folder contains root-owned files"**: an earlier `sudo npm` left root-owned files in npm's cache. Run `sudo chown -R $(id -u):$(id -g) ~/.npm` once, then run `npm run install:all` again. Don't use `sudo` for the install itself.
+- **`No such built-in module: node:sqlite`** or an engine warning: upgrade Node.js to 22.5 or newer (`node -v` to check).
+- **Port 4000 already in use**: `PORT=4100 npm start`.
+
 ## Logging in
 
 Login uses a mobile number (or email) and a 6-digit OTP. No SMS gateway is connected in local mode, so the OTP appears on the OTP screen ("Your OTP is …", with a **Use it** button) and in the server log. Both login pages also have a **Demo accounts** panel; tap one to fill in the number.
