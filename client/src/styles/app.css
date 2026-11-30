@@ -314,3 +314,5 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   .sidebar, .topbar, .mobile-top, .bottom-nav, .no-print, .fab { display: none !important; }
   .main { background: #fff; } body { background: #fff; }
 }
+.portal-switch { text-align: center; font-size: 13px; color: var(--slate); padding-top: 4px; border-top: 1px solid var(--border); padding-top: 14px; }
+.portal-switch a { font-weight: 600; }

@@ -51,7 +51,11 @@ export default function Login({ portal }: { portal: Portal }) {
       const r = await post('/auth/otp/request', { portal, channel, identifier });
       setSent(r); setStep('otp'); setDigits(['', '', '', '', '', '']); setCool(30);
       setTimeout(() => boxes.current[0]?.focus(), 50);
-    } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
+    } catch (e: any) {
+      setErr(e.status === 404
+        ? `${e.message}. ${isSA ? 'Company users log in on the company login page.' : 'Real eState Guru team members (Super Admin) log in on the Super Admin login page.'}`
+        : e.message);
+    } finally { setBusy(false); }
   }
 
   async function verify(code = digits.join('')) {
@@ -130,6 +134,11 @@ export default function Login({ portal }: { portal: Portal }) {
                     </button>
                   ))}
                 </div>
+              </div>
+              <div className="portal-switch">
+                {isSA
+                  ? <>Company user? <Link to="/login">Go to company login →</Link></>
+                  : <>Real eState Guru team? <Link to="/sa/login">Go to Super Admin login →</Link></>}
               </div>
             </form>
           ) : (
